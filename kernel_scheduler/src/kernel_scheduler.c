@@ -407,6 +407,7 @@ void* atender_cliente_cpu(void* arg) {
                 if (cpu_liberada) {
                     cpu_liberada->estaOcupada = false;
                     push_cola_mutex(cola_cpus_libres, cpu_liberada);
+                    sem_post(&sem_cpusDisponibles);
                 }
 
                 log_info(logger, "## (%u) - Desalojado por fin de quantum", pid);

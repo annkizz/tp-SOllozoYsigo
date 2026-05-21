@@ -131,7 +131,7 @@ void* hilo_timer(void* arg) {
             uint32_t motivo = OP_INT_QUANTUM;
             t_paquete* p = crear_paquete();
             p->codigo_operacion = OP_INTERRUPTION;
-            log_info(logger, "## (%u) - Desalojado por fin de quantum", pid);
+            //log_info(logger, "## (%u) - Desalojado por fin de quantum", pid);
             agregar_a_paquete(p, &motivo,  sizeof(uint32_t));
             agregar_a_paquete(p, &pid,     sizeof(uint32_t));
             enviar_paquete(p, args->socket_cpu);
@@ -144,7 +144,6 @@ void* hilo_timer(void* arg) {
 }
 
 void enviar_a_cpu_rr(t_pcb* pcb, t_cpu* cpu, int quantum_ms) {
-    cpu->id = pcb->id;
     cpu->estaOcupada = true;
 
     while (sem_trywait(&pcb->sem_cancelado) == 0);
@@ -167,7 +166,6 @@ void enviar_a_cpu_rr(t_pcb* pcb, t_cpu* cpu, int quantum_ms) {
 
 void enviar_a_cpu(t_pcb* pcb, t_cpu* cpu) {
     sem_post(&pcb->sem_cancelado); // cancela timer RR previo si había uno
-    cpu->id = pcb->id;
     cpu->estaOcupada = true;
 
     t_paquete* p = crear_paquete();
